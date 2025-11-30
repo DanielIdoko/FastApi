@@ -1,6 +1,6 @@
 const createTodoBtn = document.getElementById("create-todo-btn");
 const todoDescription = document.getElementById("todo-description").value;
-const todoTitle = document.getElementById("todo-title").value;
+const todoTitle = document.getElementById("todo-title").value
 const todosList = document.getElementById("todos");
 const message = document.getElementById("message");
 
@@ -21,7 +21,7 @@ async function getAllTodos() {
 
     todos.forEach((todo) => {
       const li = document.createElement("li");
-      li.classList.add('todo-item')
+      li.classList.add("todo-item");
       li.innerHTML += `
         <h3>${todo.title}</h3>
         <p>${todo.description}</p>
@@ -34,16 +34,24 @@ async function getAllTodos() {
   }
 }
 
-// createTodoBtn.addEventListener("click", async () => {
-//   const res = await fetch("127.0.0.1:8000/todos", {
-//     todoTitle,
-//     todoDescription,
-//   });
-//   const data = res.json();
+createTodoBtn.addEventListener("click", async (e) => {
+  e.preventDefault();
+  console.log(todoTitle, todoDescription);
+  
+  const res = await fetch("http://127.0.0.1:8000/todos", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      todoTitle,
+      todoDescription,
+    }),
+  });
+  const data = await res.json();
 
-//   if (res.ok) {
-//     message.innerHTML += data.message;
-//   }
-// });
+  if (!res.ok) throw new Error("Couldn't create todo");
+  message.innerHTML = data.message || "Todo created successfully";
+});
 
 getAllTodos();

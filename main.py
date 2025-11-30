@@ -1,5 +1,10 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel
+
+class TodoIn(BaseModel):
+    todoTitle: str
+    todoDescription: str
 
 app = FastAPI()
 
@@ -9,7 +14,7 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
     allow_credentials=True,
-    allow_methods=['*'],
+    allow_methods=['GET','POST','PUT','DELETE'],
     allow_headers=['*']
 )
 
@@ -30,7 +35,10 @@ def get_todo(item_id: int):
 
 # Create a new todo item
 @app.post("/todos")
-def create_todo(item: dict):
+def create_todo(item: TodoIn):
+    if not item.todoTitle or not item.todoDescription:
+        return {"error": "Both title and description are required"}, 400
+    
     todo_items.append(item)
     return {"message": "Item added successfully", "item_id": len(todo_items) - 1}
 

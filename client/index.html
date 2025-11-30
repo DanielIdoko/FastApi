@@ -4,9 +4,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>fastapi</title>
     <script src="index.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   </head>
   <body>
-    <h1>Todo App</h1>
+    <h1 class="">Todo App</h1>
     <div>
       <p id="message"></p>
       <form>
@@ -15,14 +16,16 @@
           value=""
           placeholder="Get groceries"
           id="todo-title"
+          required
         />
         <input
           type="text"
           value=""
           placeholder="description"
           id="todo-description"
+          required
         />
-        <button id="create-todo-btn">Create</button>
+        <button id="create-todo-btn" type="submit">Create</button>
       </form>
       <h2>Recent Todos</h2>
       <ul id="todos"></ul>
